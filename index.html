@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-mode="normal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>História — Transição e Feudalismo | Marco Polo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* ════════════════════════════════════
+   ANIMAÇÕES GLOBAIS
+════════════════════════════════════ */
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity:0; transform:translateX(-24px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes fadeInRight {
+  from { opacity:0; transform:translateX(24px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes heroFloat {
+  0%,100% { transform:translateY(0px); }
+  50%     { transform:translateY(-8px); }
+}
+@keyframes shimmer {
+  0%   { background-position:200% center; }
+  100% { background-position:-200% center; }
+}
+@keyframes pulse-glow {
+  0%,100% { box-shadow:0 0 0 0 rgba(212,168,67,0); }
+  50%     { box-shadow:0 0 20px 6px rgba(212,168,67,0.25); }
+}
+@keyframes spin-slow {
+  from { transform:rotate(0deg); }
+  to   { transform:rotate(360deg); }
+}
+@keyframes bounce-in {
+  0%   { transform:scale(0.6); opacity:0; }
+  70%  { transform:scale(1.07); }
+  100% { transform:scale(1); opacity:1; }
+}
+@keyframes timeline-draw {
+  from { height:0; }
+  to   { height:100%; }
+}
+@keyframes dot-pop {
+  0%   { transform:scale(0); }
+  70%  { transform:scale(1.4); }
+  100% { transform:scale(1); }
+}
+@keyframes kids-float {
+  0%,100% { transform:translateY(0) rotate(-2deg); }
+  50%     { transform:translateY(-12px) rotate(2deg); }
+}
+@keyframes star-spin {
+  0%   { transform:rotate(0deg) scale(1); }
+  50%  { transform:rotate(180deg) scale(1.2); }
+  100% { transform:rotate(360deg) scale(1); }
+}
+@keyframes wiggle {
+  0%,100% { transform:rotate(0deg); }
+  25%     { transform:rotate(-5deg); }
+  75%     { transform:rotate(5deg); }
+}
+@keyframes rainbow-shift {
+  0%   { color:#ff6b6b; }
+  16%  { color:#ffd93d; }
+  33%  { color:#6bcb77; }
+  50%  { color:#4d96ff; }
+  66%  { color:#c77dff; }
+  83%  { color:#ff9b3d; }
+  100% { color:#ff6b6b; }
+}
+@keyframes pop-in {
+  0%   { transform:scale(0) rotate(-10deg); opacity:0; }
+  80%  { transform:scale(1.1) rotate(2deg); }
+  100% { transform:scale(1) rotate(0deg); opacity:1; }
+}
+@keyframes kids-bg-move {
+  0%   { background-position:0% 50%; }
+  50%  { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+@keyframes confetti-fall {
+  0%   { transform:translateY(-20px) rotate(0deg); opacity:1; }
+  100% { transform:translateY(60px) rotate(720deg); opacity:0; }
+}
+@keyframes card-hover-kids {
+  0%,100% { transform:translateY(0) rotate(0deg); }
+  50%     { transform:translateY(-4px) rotate(0.5deg); }
+}
+@keyframes progress-stripe {
+  from { background-position:0 0; }
+  to   { background-position:40px 0; }
+}
+
+/* ════════════════════════════════════
+   TEMA ESCURO (padrão)
+════════════════════════════════════ */
+:root, [data-theme="dark"] {
+  --bg:        #0f1117;
+  --surface:   #161c28;
+  --surface2:  #1d2538;
+  --border:    #2c3550;
+  --text:      #edf0f7;
+  --text-body: #c8d0e0;
+  --muted:     #7a87a0;
+  --gold:      #d4a843;
+  --gold-lt:   #e8c97a;
+  --gold-a10:  rgba(212,168,67,.10);
+  --gold-a20:  rgba(212,168,67,.20);
+  --gold-a30:  rgba(212,168,67,.30);
+  --red:       #e05252;
+  --red-a10:   rgba(224,82,82,.10);
+  --red-a25:   rgba(224,82,82,.25);
+  --green:     #3fb68b;
+  --green-a10: rgba(63,182,139,.10);
+  --green-a30: rgba(63,182,139,.30);
+  --blue:      #58a6ff;
+  --blue-a10:  rgba(88,166,255,.10);
+  --blue-a25:  rgba(88,166,255,.25);
+  --purple:    #bc8cff;
+  --purple-a10:rgba(188,140,255,.10);
+  --purple-a25:rgba(188,140,255,.25);
+  --nav-bg:    rgba(15,17,23,.94);
+  --hero-glow: rgba(212,168,67,.08);
+  --shadow:    0 2px 16px rgba(0,0,0,.4);
+  --card-hover:#2a3450;
+  --divider:   rgba(255,255,255,.04);
+  --scrollbar: #2c3550;
+}
+
+/* ════════════════════════════════════
+   TEMA CLARO
+════════════════════════════════════ */
+[data-theme="light"] {
+  --bg:        #f5f1e9;
+  --surface:   #ffffff;
+  --surface2:  #ede9df;
+  --border:    #d0c9b8;
+  --text:      #1c1810;
+  --text-body: #2e2a22;
+  --muted:     #6b6256;
+  --gold:      #7a5210;
+  --gold-lt:   #8a6218;
+  --gold-a10:  rgba(122,82,16,.10);
+  --gold-a20:  rgba(122,82,16,.18);
+  --gold-a30:  rgba(122,82,16,.28);
+  --red:       #b83030;
+  --red-a10:   rgba(184,48,48,.10);
+  --red-a25:   rgba(184,48,48,.22);
+  --green:     #1a6b4a;
+  --green-a10: rgba(26,107,74,.10);
+  --green-a30: rgba(26,107,74,.25);
+  --blue:      #1a52a8;
+  --blue-a10:  rgba(26,82,168,.10);
+  --blue-a25:  rgba(26,82,168,.22);
+  --purple:    #6230a8;
+  --purple-a10:rgba(98,48,168,.10);
+  --purple-a25:rgba(98,48,168,.22);
+  --nav-bg:    rgba(245,241,233,.96);
+  --hero-glow: rgba(122,82,16,.06);
+  --shadow:    0 2px 16px rgba(0,0,0,.12);
+  --card-hover:#f8f4ec;
+  --divider:   rgba(0,0,0,.06);
+  --scrollbar: #c0b89a;
+}
+
+/* ════════════════════════════════════
+   MODO CRIANÇAS — variáveis extras
+════════════════════════════════════ */
+[data-mode="kids"] {
+  --kids-pink:   #ff6eb4;
+  --kids-orange: #ff9b3d;
+  --kids-yellow: #ffd93d;
+  --kids-green:  #6bcb77;
+  --kids-blue:   #4d96ff;
+  --kids-purple: #c77dff;
+  --kids-bg1:    #1a0a2e;
+  --kids-bg2:    #0d1b3e;
+}
+[data-mode="kids"][data-theme="light"] {
+  --kids-bg1:  #fff9f0;
+  --kids-bg2:  #f0f4ff;
+}
+
+/* ════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--text-body);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.75;
+  transition: background .35s, color .35s;
+  overflow-x: hidden;
+}
+[data-mode="kids"] body {
+  font-family: 'Nunito', sans-serif;
+}
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--scrollbar); border-radius:3px; }
+
+/* ════════════════════════════════════
+   PROGRESS BAR
+════════════════════════════════════ */
+#progress-bar {
+  position:fixed; top:0; left:0; height:4px; width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--green));
+  z-index:9999; transition:width .1s linear;
+}
+[data-mode="kids"] #progress-bar {
+  height:6px;
+  background:linear-gradient(90deg,#ff6eb4,#ffd93d,#6bcb77,#4d96ff,#c77dff);
+  background-size:200% 100%;
+  animation:progress-stripe .5s linear infinite;
+}
+
+/* ════════════════════════════════════
+   NAV
+════════════════════════════════════ */
+nav {
+  position:sticky; top:0; z-index:200;
+  background:var(--nav-bg);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 1.25rem;
+  display:flex; align-items:center; gap:0.5rem;
+  transition:background .35s, border-color .35s;
+}
+[data-mode="kids"] nav {
+  border-bottom:3px solid var(--kids-pink);
+  padding: 0.2rem 1rem;
+}
+.nav-links {
+  display:flex; flex-wrap:wrap; gap:0.15rem;
+  list-style:none; padding:0.5rem 0; flex:1;
+}
+.nav-links a {
+  color:var(--muted); text-decoration:none;
+  font-family:'Inter',sans-serif;
+  font-size:0.72rem; font-weight:500;
+  padding:0.3rem 0.6rem; border-radius:5px;
+  transition:all .25s; letter-spacing:.03em; text-transform:uppercase;
+}
+.nav-links a:hover, .nav-links a.active {
+  color:var(--gold); background:var(--gold-a10);
+  transform:translateY(-1px);
+}
+[data-mode="kids"] .nav-links a {
+  font-family:'Nunito', sans-serif;
+  font-size:0.8rem; border-radius:20px;
+}
+[data-mode="kids"] .nav-links a:hover {
+  background: linear-gradient(135deg,rgba(255,110,180,.2),rgba(77,150,255,.2));
+  color: var(--kids-pink);
+  transform:translateY(-2px) scale(1.05);
+}
+
+/* BOTÕES NAV DIREITA */
+.nav-controls { display:flex; align-items:center; gap:0.4rem; flex-shrink:0; }
+.theme-btn, .mode-btn {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  height:32px;
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.75rem;
+  transition:all .25s;
+  color:var(--text);
+  padding: 0 0.6rem;
+  gap: 0.3rem;
+  white-space:nowrap;
+  font-family:'Inter',sans-serif;
+  font-weight:600;
+}
+.theme-btn { width:38px; font-size:1.05rem; padding:0; }
+.theme-btn:hover { border-color:var(--gold); background:var(--gold-a10); transform:scale(1.08); }
+.mode-btn {
+  border-color: var(--purple);
+  color: var(--purple);
+}
+.mode-btn:hover { background:var(--purple-a10); transform:scale(1.05); }
+[data-mode="kids"] .mode-btn {
+  background:linear-gradient(135deg,#ff6eb4,#c77dff);
+  border-color:transparent; color:#fff;
+  animation:pulse-glow 2s ease-in-out infinite;
+}
+
+/* ════════════════════════════════════
+   HERO — MODO NORMAL
+════════════════════════════════════ */
+.hero {
+  padding:3.5rem 1.5rem 2.5rem;
+  text-align:center;
+  background:radial-gradient(ellipse at 50% 0%, var(--hero-glow) 0%, transparent 65%);
+  border-bottom:1px solid var(--border);
+  transition:background .35s, border-color .35s;
+  animation:fadeInUp .7s ease both;
+}
+.hero-eyebrow {
+  font-family:'Cinzel',serif;
+  font-size:0.72rem; letter-spacing:.25em;
+  color:var(--gold); text-transform:uppercase; margin-bottom:0.9rem;
+  animation:fadeInUp .6s .1s ease both;
+}
+.hero h1 {
+  font-family:'Cinzel',serif;
+  font-size:clamp(1.9rem,5vw,3rem); font-weight:900; line-height:1.15;
+  color:var(--gold);
+  margin-bottom:0.6rem;
+  background:linear-gradient(90deg,var(--gold),var(--gold-lt),var(--gold));
+  background-size:200% auto;
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:shimmer 3s linear infinite, fadeInUp .7s .15s ease both;
+}
+.hero-sub {
+  color:var(--muted); font-size:0.97rem; font-family:'Inter',sans-serif;
+  max-width:600px; margin:0 auto 1.8rem;
+  animation:fadeInUp .7s .2s ease both;
+}
+.hero-badges {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:0.6rem;
+  animation:fadeInUp .7s .3s ease both;
+}
+.badge {
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:20px; padding:0.35rem 0.9rem;
+  font-family:'Inter',sans-serif; font-size:0.8rem; font-weight:500;
+  color:var(--muted);
+  transition:all .25s;
+}
+.badge:hover { transform:translateY(-2px) scale(1.05); }
+.badge.gold { border-color:var(--gold); color:var(--gold); }
+.badge.red  { border-color:var(--red);  color:var(--red);  }
+.badge.green{ border-color:var(--green);color:var(--green);}
+
+/* ════════════════════════════════════
+   HERO — MODO CRIANÇAS
+════════════════════════════════════ */
+[data-mode="kids"] .hero {
+  background:linear-gradient(135deg, #1a0a2e 0%, #0d1b3e 50%, #1a0a2e 100%);
+  background-size:200% 200%;
+  animation:kids-bg-move 6s ease infinite;
+  border-bottom:none;
+  padding: 2.5rem 1.5rem 3rem;
+  position:relative;
+  overflow:hidden;
+}
+[data-mode="kids"][data-theme="light"] .hero {
+  background:linear-gradient(135deg,#fff0fb 0%,#f0f4ff 50%,#fff9e0 100%);
+}
+[data-mode="kids"] .hero::before {
+  content:'⭐ 🏰 ⚔️ 👑 🏰 ⭐';
+  position:absolute; top:0.5rem; left:0; right:0;
+  font-size:1.8rem; opacity:0.15; text-align:center;
+  letter-spacing:1rem;
+  animation:fadeInLeft 1s ease both;
+}
+[data-mode="kids"] .hero-eyebrow {
+  font-family:'Fredoka One',sans-serif;
+  font-size:1rem; letter-spacing:.1em;
+  color:#ffd93d;
+}
+[data-mode="kids"] .hero h1 {
+  font-family:'Fredoka One',sans-serif;
+  font-size:clamp(2rem,7vw,3.5rem);
+  background:linear-gradient(90deg,#ff6eb4,#ffd93d,#6bcb77,#4d96ff,#c77dff,#ff6eb4);
+  background-size:300% auto;
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:shimmer 2s linear infinite, fadeInUp .7s .15s ease both;
+}
+[data-mode="kids"] .hero-sub {
+  font-family:'Nunito',sans-serif;
+  font-size:1.05rem; color:#b0c4ff;
+}
+[data-mode="kids"][data-theme="light"] .hero-sub { color:#5a6a9a; }
+[data-mode="kids"] .hero-badges .badge {
+  border-radius:30px;
+  font-family:'Nunito',sans-serif;
+  font-weight:700; font-size:0.85rem;
+  animation:bounce-in .5s ease both;
+}
+
+/* PERSONAGENS KIDS FLUTUANDO */
+.kids-chars {
+  display:none;
+  font-size:3rem;
+  gap:2rem;
+  justify-content:center;
+  margin-top:1rem;
+}
+[data-mode="kids"] .kids-chars { display:flex; }
+.kids-chars span:nth-child(1) { animation:kids-float 3s 0s ease-in-out infinite; }
+.kids-chars span:nth-child(2) { animation:kids-float 3s .5s ease-in-out infinite; }
+.kids-chars span:nth-child(3) { animation:kids-float 3s 1s ease-in-out infinite; }
+.kids-chars span:nth-child(4) { animation:kids-float 3s 1.5s ease-in-out infinite; }
+.kids-chars span:nth-child(5) { animation:kids-float 3s 2s ease-in-out infinite; }
+
+/* ════════════════════════════════════
+   ALERT
+════════════════════════════════════ */
+.alert {
+  margin:1.5rem 1.5rem 0;
+  background:var(--gold-a10);
+  border:1px solid var(--gold-a30);
+  border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;
+  padding:0.9rem 1.2rem;
+  font-family:'Inter',sans-serif; font-size:0.9rem;
+  line-height:1.6;
+  transition:all .35s;
+  animation:fadeInLeft .7s .4s ease both;
+}
+.alert strong { color:var(--gold); }
+[data-mode="kids"] .alert {
+  border-radius:16px;
+  border:3px solid #ffd93d;
+  border-left:3px solid #ffd93d;
+  background:rgba(255,217,61,.12);
+  font-family:'Nunito',sans-serif;
+  font-size:1rem;
+}
+[data-mode="kids"] .alert strong { color:#ffd93d; }
+
+/* ════════════════════════════════════
+   MAIN
+════════════════════════════════════ */
+main { max-width:960px; margin:0 auto; padding:2rem 1.5rem 5rem; }
+
+/* ════════════════════════════════════
+   MODO CRIANÇAS — BANNER SEPARADO
+════════════════════════════════════ */
+.kids-banner {
+  display:none;
+  background:linear-gradient(135deg,#1a0a2e,#0d1b3e);
+  border-radius:20px;
+  padding:1.8rem 2rem;
+  margin-bottom:2rem;
+  text-align:center;
+  border:2px dashed rgba(255,110,180,.4);
+  animation:fadeInUp .6s ease both;
+}
+[data-mode="kids"] .kids-banner { display:block; }
+[data-mode="kids"][data-theme="light"] .kids-banner {
+  background:linear-gradient(135deg,#fff0fb,#f0f4ff);
+  border-color:rgba(199,125,255,.4);
+}
+.kids-banner h2 {
+  font-family:'Fredoka One',sans-serif;
+  font-size:1.8rem;
+  background:linear-gradient(90deg,#ff6eb4,#c77dff);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:0.5rem;
+}
+.kids-banner p {
+  font-family:'Nunito',sans-serif;
+  font-size:1rem; color:#b0c4ff; line-height:1.7;
+}
+[data-mode="kids"][data-theme="light"] .kids-banner p { color:#5a4a8a; }
+.kids-stars {
+  display:flex; justify-content:center; gap:0.5rem;
+  font-size:1.5rem; margin-top:0.8rem;
+}
+.kids-stars span { animation:star-spin 3s linear infinite; }
+.kids-stars span:nth-child(2) { animation-delay:.5s; }
+.kids-stars span:nth-child(3) { animation-delay:1s; }
+.kids-stars span:nth-child(4) { animation-delay:1.5s; }
+.kids-stars span:nth-child(5) { animation-delay:2s; }
+
+/* ════════════════════════════════════
+   SECTION HEADERS
+════════════════════════════════════ */
+.section { margin-top:3.2rem; }
+.section-label {
+  font-family:'Inter',sans-serif;
+  font-size:0.68rem; font-weight:600;
+  letter-spacing:.22em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:0.4rem;
+}
+.section h2 {
+  font-family:'Cinzel',serif;
+  font-size:1.55rem; font-weight:700;
+  color:var(--text); margin-bottom:1.4rem;
+  padding-bottom:0.7rem; border-bottom:1px solid var(--border);
+  transition:color .35s, border-color .35s;
+}
+.section h2 span { color:var(--gold); }
+[data-mode="kids"] .section h2 {
+  font-family:'Fredoka One',sans-serif;
+  font-size:1.7rem;
+  border-bottom:3px dotted var(--kids-purple);
+}
+[data-mode="kids"] .section h2 span { color:var(--kids-pink); }
+[data-mode="kids"] .section-label {
+  font-family:'Nunito',sans-serif;
+  font-size:0.8rem; letter-spacing:.1em;
+  color:var(--kids-yellow);
+}
+
+/* reveal on scroll */
+.reveal {
+  opacity:0; transform:translateY(20px);
+  transition:opacity .55s ease, transform .55s ease;
+}
+.reveal.visible {
+  opacity:1; transform:translateY(0);
+}
+
+/* ════════════════════════════════════
+   CARDS
+════════════════════════════════════ */
+.card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:10px; padding:1.2rem 1.4rem; margin-bottom:1rem;
+  box-shadow:var(--shadow);
+  transition:all .25s;
+}
+.card:hover {
+  border-color:var(--gold); background:var(--card-hover);
+  transform:translateY(-3px); box-shadow:0 8px 28px rgba(0,0,0,.3);
+}
+.card h3 {
+  font-family:'Inter',sans-serif;
+  font-size:0.95rem; font-weight:600;
+  color:var(--text); margin-bottom:0.6rem;
+  transition:color .35s;
+}
+.card p, .card li { color:var(--text-body); }
+.card.gold   { border-left:3px solid var(--gold);   }
+.card.red    { border-left:3px solid var(--red);    }
+.card.green  { border-left:3px solid var(--green);  }
+.card.blue   { border-left:3px solid var(--blue);   }
+.card.purple { border-left:3px solid var(--purple); }
+
+[data-mode="kids"] .card {
+  border-radius:20px;
+  border:2px solid var(--border);
+  transition:all .3s;
+}
+[data-mode="kids"] .card:hover {
+  transform:translateY(-6px) rotate(0.5deg);
+  box-shadow:0 12px 32px rgba(0,0,0,.35);
+}
+[data-mode="kids"] .card h3 {
+  font-family:'Fredoka One',sans-serif;
+  font-size:1.1rem;
+}
+[data-mode="kids"] .card.gold   { border-color:#ffd93d; }
+[data-mode="kids"] .card.red    { border-color:#ff6eb4; }
+[data-mode="kids"] .card.green  { border-color:#6bcb77; }
+[data-mode="kids"] .card.blue   { border-color:#4d96ff; }
+[data-mode="kids"] .card.purple { border-color:#c77dff; }
+
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
+.grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1rem; }
+
+/* ════════════════════════════════════
+   CONTEÚDO KIDS — oculto por modo
+════════════════════════════════════ */
+.kids-only { display:none !important; }
+.normal-only { display:block; }
+[data-mode="kids"] .kids-only { display:block !important; }
+[data-mode="kids"] .normal-only { display:none !important; }
+/* para flex containers */
+.grid2.normal-only, .grid3.normal-only { display:grid; }
+[data-mode="kids"] .grid2.normal-only, [data-mode="kids"] .grid3.normal-only { display:none !important; }
+.grid2.kids-only, .grid3.kids-only { display:none; }
+[data-mode="kids"] .grid2.kids-only, [data-mode="kids"] .grid3.kids-only { display:grid !important; }
+
+/* ════════════════════════════════════
+   TIMELINE
+════════════════════════════════════ */
+.timeline { position:relative; padding-left:2rem; }
+.timeline::before {
+  content:''; position:absolute; left:0.4rem; top:0; bottom:0;
+  width:2px; background:linear-gradient(to bottom,var(--gold),transparent);
+}
+.t-item { position:relative; margin-bottom:1.2rem; animation:fadeInLeft .5s ease both; }
+.t-item::before {
+  content:''; position:absolute; left:-1.65rem; top:0.5rem;
+  width:10px; height:10px;
+  background:var(--gold); border-radius:50%;
+  border:2px solid var(--bg); transition:background .35s, border-color .35s;
+  animation:dot-pop .5s ease both;
+}
+.t-date {
+  font-family:'Cinzel',serif; font-size:0.82rem;
+  color:var(--gold); font-weight:600; margin-bottom:0.2rem;
+}
+.t-text { font-size:0.9rem; color:var(--text-body); line-height:1.6; }
+.t-text strong { color:var(--text); font-weight:600; }
+.t-item.red::before   { background:var(--red);   }
+.t-item.green::before { background:var(--green); }
+.t-item.blue::before  { background:var(--blue);  }
+
+[data-mode="kids"] .t-date { font-family:'Fredoka One',sans-serif; color:var(--kids-yellow); }
+[data-mode="kids"] .t-item::before { width:14px; height:14px; left:-1.8rem; top:0.3rem; }
+[data-mode="kids"] .timeline::before { background:linear-gradient(to bottom,#ff6eb4,#c77dff,transparent); }
+
+/* ════════════════════════════════════
+   TABLE
+════════════════════════════════════ */
+.table-wrap {
+  overflow-x:auto; margin:1rem 0;
+  border-radius:10px; border:1px solid var(--border);
+  box-shadow:var(--shadow); transition:border-color .35s;
+}
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th {
+  background:var(--surface2); padding:0.75rem 1rem;
+  text-align:left; font-family:'Cinzel',serif;
+  font-size:0.78rem; letter-spacing:.05em; font-weight:600;
+  color:var(--gold); border-bottom:1px solid var(--border);
+  transition:background .35s, color .35s;
+}
+td {
+  padding:0.65rem 1rem; border-bottom:1px solid var(--border);
+  vertical-align:top; line-height:1.55; color:var(--text-body);
+  transition:background .35s;
+}
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:var(--gold-a10); }
+td:first-child { font-family:'Inter',sans-serif; font-weight:600; color:var(--gold-lt); white-space:nowrap; }
+
+/* ════════════════════════════════════
+   IMPOSTOS
+════════════════════════════════════ */
+.tax-item {
+  display:flex; gap:1rem; align-items:flex-start;
+  padding:0.9rem 0; border-bottom:1px solid var(--border);
+  transition:all .2s;
+}
+.tax-item:hover { background:var(--gold-a10); padding-left:0.5rem; border-radius:8px; }
+.tax-item:last-child { border-bottom:none; }
+.tax-tag {
+  min-width:100px;
+  background:var(--gold-a10); border:1px solid var(--gold-a30);
+  border-radius:6px; padding:0.3rem 0.6rem;
+  font-family:'Cinzel',serif; font-size:0.75rem; font-weight:700;
+  color:var(--gold); text-align:center; transition:background .35s;
+}
+.tax-desc { font-size:0.9rem; line-height:1.55; color:var(--text-body); }
+.tax-desc strong { color:var(--text); }
+
+[data-mode="kids"] .tax-tag {
+  border-radius:12px; font-family:'Fredoka One',sans-serif;
+  font-size:0.8rem; min-width:80px;
+  background:linear-gradient(135deg,rgba(255,217,61,.2),rgba(255,217,61,.05));
+  border-color:rgba(255,217,61,.5);
+}
+
+/* ════════════════════════════════════
+   MACETES
+════════════════════════════════════ */
+.macete {
+  background:var(--purple-a10); border:1px solid var(--purple-a25);
+  border-radius:10px; padding:1.2rem 1.4rem; margin-bottom:1rem;
+  transition:all .25s;
+}
+.macete:hover { transform:translateY(-2px); border-color:var(--purple); }
+.macete-title {
+  font-family:'Cinzel',serif; font-size:0.8rem;
+  color:var(--purple); font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; margin-bottom:0.6rem;
+}
+.macete-body { font-size:0.92rem; color:var(--text-body); line-height:1.7; }
+.big-letter {
+  font-family:'Cinzel',serif; font-size:1.3rem;
+  font-weight:900; color:var(--purple);
+}
+
+[data-mode="kids"] .macete {
+  border-radius:20px;
+  border:2px dashed var(--kids-purple);
+  background:rgba(199,125,255,.1);
+}
+[data-mode="kids"] .macete-title {
+  font-family:'Fredoka One',sans-serif;
+  font-size:0.95rem; color:var(--kids-purple);
+  letter-spacing:.05em;
+}
+[data-mode="kids"] .big-letter { color:var(--kids-pink); font-family:'Fredoka One',sans-serif; }
+
+/* ════════════════════════════════════
+   SÍNTESE
+════════════════════════════════════ */
+.synth {
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:12px; padding:1.5rem; margin:1rem 0;
+  transition:background .35s;
+}
+.synth h4 { font-family:'Cinzel',serif; font-size:1rem; color:var(--gold); margin-bottom:1rem; }
+.synth-row {
+  display:flex; align-items:center; gap:0.65rem;
+  margin-bottom:0.65rem; flex-wrap:wrap; font-size:0.88rem;
+}
+.synth-tag {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:6px; padding:0.3rem 0.7rem; font-size:0.82rem;
+  color:var(--text-body); transition:background .35s;
+}
+.synth-plus { color:var(--gold); font-weight:700; font-size:1rem; }
+.synth-eq   { color:var(--green); font-weight:700; font-size:1rem; }
+.synth-result {
+  background:var(--green-a10); border:1px solid var(--green-a30);
+  color:var(--green); border-radius:6px;
+  padding:0.3rem 0.7rem; font-size:0.82rem; font-weight:600;
+  transition:background .35s;
+}
+
+/* ════════════════════════════════════
+   Q&A ACCORDION
+════════════════════════════════════ */
+.qa-item {
+  border:1px solid var(--border); border-radius:10px;
+  overflow:hidden; margin-bottom:0.75rem;
+  box-shadow:var(--shadow); transition:border-color .2s, transform .2s;
+}
+.qa-item:hover { border-color:var(--gold); transform:translateX(2px); }
+.qa-q {
+  cursor:pointer; padding:1rem 1.2rem;
+  font-family:'Inter',sans-serif; font-size:0.9rem; font-weight:600;
+  color:var(--text); background:var(--surface);
+  display:flex; justify-content:space-between; align-items:center;
+  transition:all .2s;
+}
+.qa-q::after { content:'▾'; font-size:0.8rem; color:var(--muted); transition:transform .3s; }
+.qa-q.open { color:var(--gold); background:var(--gold-a10); }
+.qa-q.open::after { transform:rotate(180deg); color:var(--gold); }
+.qa-a {
+  max-height:0; overflow:hidden;
+  padding:0 1.2rem; font-size:0.88rem; line-height:1.7;
+  background:var(--surface2); color:var(--text-body);
+  transition:max-height .4s ease, padding .3s;
+}
+.qa-a.show { max-height:400px; padding:1rem 1.2rem; }
+
+[data-mode="kids"] .qa-item { border-radius:16px; }
+[data-mode="kids"] .qa-q { font-family:'Nunito',sans-serif; font-size:0.95rem; border-radius:16px 16px 0 0; }
+
+/* ════════════════════════════════════
+   COMPARE
+════════════════════════════════════ */
+.compare {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1rem; margin:1rem 0;
+}
+.compare-col {
+  padding:1.1rem 1.3rem;
+  border-radius:10px; border:1px solid var(--border);
+  background:var(--surface); transition:all .25s;
+}
+.compare-col:hover { transform:translateY(-3px); }
+.compare-col.old { border-color:var(--red-a25); background:var(--red-a10); }
+.compare-col.med { border-color:var(--green-a30); background:var(--green-a10); }
+.compare-title {
+  font-family:'Cinzel',serif; font-size:0.88rem; font-weight:600;
+  margin-bottom:0.8rem; padding-bottom:0.55rem; border-bottom:1px solid var(--border);
+}
+.compare-col.old .compare-title { color:var(--red); }
+.compare-col.med .compare-title { color:var(--green); }
+.compare-item {
+  font-size:0.87rem; margin-bottom:0.45rem;
+  padding-left:1.1rem; position:relative; color:var(--text-body);
+}
+.compare-item::before { position:absolute; left:0; top:0; }
+.compare-col.old .compare-item::before { content:'✗'; color:var(--red); font-weight:700; }
+.compare-col.med .compare-item::before { content:'→'; color:var(--green); font-weight:700; }
+
+/* ════════════════════════════════════
+   MANSOS
+════════════════════════════════════ */
+.feudo { display:grid; gap:0.6rem; }
+.feudo-manso { border-radius:8px; padding:1rem 1.1rem; font-size:0.9rem; transition:all .25s; }
+.feudo-manso:hover { transform:translateX(4px); }
+.feudo-manso.senhorial { background:var(--gold-a10); border:1px solid var(--gold-a30); }
+.feudo-manso.servil    { background:var(--green-a10); border:1px solid var(--green-a30); }
+.feudo-manso.comunal   { background:var(--blue-a10);  border:1px solid var(--blue-a25); }
+.feudo-manso strong { display:block; margin-bottom:0.3rem; font-family:'Inter',sans-serif; font-size:0.78rem; letter-spacing:.05em; text-transform:uppercase; }
+.feudo-manso.senhorial strong { color:var(--gold); }
+.feudo-manso.servil    strong { color:var(--green); }
+.feudo-manso.comunal   strong { color:var(--blue); }
+
+[data-mode="kids"] .feudo-manso { border-radius:16px; }
+
+/* ════════════════════════════════════
+   RESUMÃO
+════════════════════════════════════ */
+.resumao {
+  background:linear-gradient(135deg,var(--gold-a10),var(--green-a10));
+  border:1px solid var(--gold-a30); border-radius:12px;
+  padding:1.5rem; margin-top:2.5rem;
+  transition:background .35s, border-color .35s;
+}
+.resumao h3 { font-family:'Cinzel',serif; font-size:1.1rem; color:var(--gold); margin-bottom:1rem; }
+.resumao ul { list-style:none; }
+.resumao li {
+  padding:0.45rem 0 0.45rem 1.4rem; position:relative;
+  font-size:0.91rem; color:var(--text-body);
+  border-bottom:1px solid var(--divider);
+  transition:all .2s;
+}
+.resumao li:hover { padding-left:1.8rem; color:var(--text); }
+.resumao li:last-child { border-bottom:none; }
+.resumao li::before { content:'◆'; position:absolute; left:0; top:0.55rem; font-size:0.5rem; color:var(--gold); }
+.resumao li strong { color:var(--text); }
+
+[data-mode="kids"] .resumao {
+  border-radius:24px;
+  background:linear-gradient(135deg,rgba(255,110,180,.1),rgba(77,150,255,.1));
+  border:2px solid rgba(199,125,255,.4);
+}
+[data-mode="kids"] .resumao h3 { font-family:'Fredoka One',sans-serif; color:var(--kids-pink); font-size:1.3rem; }
+[data-mode="kids"] .resumao li::before { content:'⭐'; font-size:0.7rem; color:var(--kids-yellow); }
+
+/* ════════════════════════════════════
+   KIDS CARDS ESPECIAIS
+════════════════════════════════════ */
+.kids-card {
+  background:var(--surface);
+  border-radius:20px;
+  padding:1.4rem 1.6rem;
+  margin-bottom:1rem;
+  border:2px solid transparent;
+  transition:all .3s;
+  position:relative;
+  overflow:hidden;
+}
+.kids-card::before {
+  content:'';
+  position:absolute; inset:0;
+  border-radius:18px;
+  opacity:0; transition:opacity .3s;
+}
+.kids-card:hover { transform:translateY(-5px) scale(1.01); }
+.kids-card:hover::before { opacity:1; }
+.kids-card.kc-pink   { border-color:rgba(255,110,180,.5); }
+.kids-card.kc-blue   { border-color:rgba(77,150,255,.5); }
+.kids-card.kc-green  { border-color:rgba(107,203,119,.5); }
+.kids-card.kc-yellow { border-color:rgba(255,217,61,.5); }
+.kids-card.kc-purple { border-color:rgba(199,125,255,.5); }
+.kids-card h3 {
+  font-family:'Fredoka One',sans-serif;
+  font-size:1.2rem; margin-bottom:0.7rem;
+}
+.kids-card.kc-pink h3   { color:#ff6eb4; }
+.kids-card.kc-blue h3   { color:#4d96ff; }
+.kids-card.kc-green h3  { color:#6bcb77; }
+.kids-card.kc-yellow h3 { color:#ffd93d; }
+.kids-card.kc-purple h3 { color:#c77dff; }
+.kids-card p, .kids-card li { font-family:'Nunito',sans-serif; font-size:0.98rem; line-height:1.7; color:var(--text-body); }
+.kids-card .big-emoji { font-size:2.5rem; display:block; margin-bottom:0.5rem; animation:wiggle 3s ease-in-out infinite; }
+
+/* ════════════════════════════════════
+   BACK TO TOP
+════════════════════════════════════ */
+#back-top {
+  position:fixed; bottom:1.5rem; right:1.5rem; z-index:300;
+  background:var(--gold); color:#fff; font-size:1.1rem;
+  width:42px; height:42px; border-radius:50%;
+  border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.3);
+  opacity:0; transform:translateY(10px);
+  transition:opacity .3s, transform .3s, background .2s;
+  font-family:'Inter',sans-serif; font-weight:700;
+  text-decoration:none;
+}
+#back-top.visible { opacity:1; transform:translateY(0); }
+#back-top:hover { background:var(--gold-lt); transform:translateY(-3px) scale(1.1) !important; }
+[data-mode="kids"] #back-top {
+  background:linear-gradient(135deg,#ff6eb4,#c77dff);
+  width:50px; height:50px; font-size:1.3rem;
+  animation:pulse-glow 2s ease-in-out infinite;
+}
+
+/* ════════════════════════════════════
+   FOOTER
+════════════════════════════════════ */
+footer {
+  background:var(--surface2); border-top:1px solid var(--border);
+  padding:2.5rem 1.5rem 3rem; font-family:'Inter',sans-serif;
+  transition:background .35s, border-color .35s;
+}
+.footer-inner { max-width:960px; margin:0 auto; }
+.footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:2rem; margin-bottom:2rem; }
+.footer-col h4 { font-family:'Cinzel',serif; font-size:0.82rem; font-weight:700; color:var(--gold); letter-spacing:.12em; text-transform:uppercase; margin-bottom:0.8rem; }
+.footer-col p, .footer-col a { font-size:0.87rem; color:var(--muted); line-height:1.7; text-decoration:none; display:block; }
+.footer-col a:hover { color:var(--gold); }
+.footer-col .author-name { font-size:1rem; font-weight:600; color:var(--text); margin-bottom:0.2rem; }
+.footer-col .insta { color:var(--gold); font-weight:500; font-size:0.88rem; }
+.footer-divider { border:none; border-top:1px solid var(--border); margin-bottom:1.2rem; }
+.footer-disclaimer { font-size:0.8rem; color:var(--muted); line-height:1.6; text-align:center; }
+.footer-disclaimer strong { color:var(--text); }
+
+/* ════════════════════════════════════
+   INLINE UTILS
+════════════════════════════════════ */
+strong { color:var(--text); font-weight:600; }
+ul { padding-left:0; }
+li { list-style:none; }
+
+/* ════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════ */
+@media(max-width:640px) {
+  .compare { grid-template-columns:1fr; }
+  .hero h1 { font-size:1.7rem; }
+  .footer-grid { grid-template-columns:1fr; gap:1.5rem; }
+  main { padding-left:1rem; padding-right:1rem; }
+  .nav-links a { font-size:0.65rem; padding:0.25rem 0.45rem; }
+  [data-mode="kids"] .hero h1 { font-size:2rem; }
+}
+
+/* ════════════════════════════════════
+   PRINT
+════════════════════════════════════ */
+@media print {
+  nav, #back-top, #progress-bar, .theme-btn, .mode-btn { display:none !important; }
+  body { font-size:12pt; background:#fff; color:#000; }
+  .card, .synth, .macete, .resumao { border:1px solid #ccc; box-shadow:none; }
+  .hero { background:none; }
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links" id="nav-list">
+    <li><a href="#cronologia">Cronologia</a></li>
+    <li><a href="#transicao">Transição</a></li>
+    <li><a href="#sintese">Síntese</a></li>
+    <li><a href="#francos">Os Francos</a></li>
+    <li><a href="#feudalismo">Feudalismo</a></li>
+    <li><a href="#suserania">Suserania</a></li>
+    <li><a href="#sociedade">Sociedade</a></li>
+    <li><a href="#servidao">Escrav. vs Servidão</a></li>
+    <li><a href="#impostos">Impostos</a></li>
+    <li><a href="#macetes">Macetes</a></li>
+    <li><a href="#prova">Prova</a></li>
+  </ul>
+  <div class="nav-controls">
+    <button class="mode-btn" id="mode-toggle" title="Alternar modo criança">🧒 Modo Criança</button>
+    <button class="theme-btn" id="theme-toggle" title="Alternar modo claro/escuro">🌙</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">⚔ Resumo completo para a prova</p>
+  <h1>Transição para a Idade Média<br>&amp; Feudalismo</h1>
+  <p class="hero-sub">Cadernos (Aulas 06 e 07) + Resumo Gemini + Coletânea ChatGPT — tudo unificado.</p>
+  <div class="hero-badges">
+    <span class="badge gold">Aulas 06 e 07</span>
+    <span class="badge red">476 d.C. — 1453 d.C.</span>
+    <span class="badge green">Síntese Romano-Germânica</span>
+    <span class="badge">História Geral</span>
+  </div>
+  <div class="kids-chars">
+    <span>👑</span><span>⚔️</span><span>🏰</span><span>🛡️</span><span>✝️</span>
+  </div>
+</div>
+
+<div class="alert">
+  <strong>🎯 O que vai cair:</strong> Queda do Império Romano, Síntese Cultural Romano-Germânica, Os Francos (Clóvis, Batalha de Poitiers, Carlos Magno, Tratado de Verdun), características do Feudalismo, Suserania e Vassalagem, Sociedade Estamental, Escravidão vs Servidão e os 6 impostos dos servos.
+</div>
+
+<main>
+
+<!-- BANNER MODO CRIANÇAS -->
+<div class="kids-banner">
+  <h2>✨ Modo Criança Ativado! ✨</h2>
+  <p>Agora a História da Idade Média fica <strong style="color:#ffd93d">super fácil de entender!</strong><br>
+  Usamos palavras simples, emojis e exemplos divertidos para você aprender tudo! 🎉</p>
+  <div class="kids-stars">
+    <span>⭐</span><span>🌟</span><span>💫</span><span>🌟</span><span>⭐</span>
+  </div>
+</div>
+
+<!-- ══════════════════════ 01 CRONOLOGIA ══════════════════════ -->
+<section class="section reveal" id="cronologia">
+  <p class="section-label">01 — Linha do tempo</p>
+  <h2>Cronologia <span>Essencial</span></h2>
+
+  <!-- MODO NORMAL -->
+  <div class="timeline normal-only">
+    <div class="t-item">
+      <div class="t-date">Séc. III d.C.</div>
+      <div class="t-text"><strong>Crise do Império Romano</strong> — colapso econômico, invasões e instabilidade política generalizada.</div>
+    </div>
+    <div class="t-item">
+      <div class="t-date">380 d.C.</div>
+      <div class="t-text"><strong>Édito de Tessalônica</strong> — o catolicismo niceno torna-se a religião oficial do Império Romano (imperador Teodósio).</div>
+    </div>
+    <div class="t-item">
+      <div class="t-date">395 d.C.</div>
+      <div class="t-text"><strong>Divisão do Império Romano</strong> — Teodósio divide em Ocidente (capital: Roma) e Oriente (capital: Constantinopla, antiga Bizâncio).</div>
+    </div>
+    <div class="t-item red">
+      <div class="t-date">476 d.C. ⭐ DATA CHAVE</div>
+      <div class="t-text"><strong>Queda do Império Romano do Ocidente.</strong> Odoacro depõe Rômulo Augustulo. Marco inicial da Idade Média.</div>
+    </div>
+    <div class="t-item green">
+      <div class="t-date">496 d.C.</div>
+      <div class="t-text"><strong>Conversão de Clóvis</strong> ao catolicismo — aliança estratégica dos Francos com a Igreja Católica.</div>
+    </div>
+    <div class="t-item">
+      <div class="t-date">732 d.C.</div>
+      <div class="t-text"><strong>Batalha de Poitiers</strong> — Carlos Martel derrota os muçulmanos, barrando o avanço islâmico pela Península Ibérica.</div>
+    </div>
+    <div class="t-item">
+      <div class="t-date">800 d.C.</div>
+      <div class="t-text"><strong>Carlos Magno</strong> coroado "Imperador dos Romanos" pelo Papa → formação do Império Carolíngio.</div>
+    </div>
+    <div class="t-item red">
+      <div class="t-date">843 d.C. ⭐ DATA CHAVE</div>
+      <div class="t-text"><strong>Tratado de Verdun</strong> — netos de Carlos Magno dividem o império em 3. Poder central se esfacela. <strong>Início prático do Feudalismo.</strong></div>
+    </div>
+    <div class="t-item red">
+      <div class="t-date">1453 d.C. ⭐ DATA CHAVE</div>
+      <div class="t-text"><strong>Queda de Constantinopla</strong> pelos turcos-otomanos. Fim oficial da Idade Média.</div>
+    </div>
+  </div>
+
+  <!-- MODO CRIANÇAS -->
+  <div class="kids-only">
+    <div class="kids-card kc-yellow">
+      <span class="big-emoji">📅</span>
+      <h3>A linha do tempo em modo fácil!</h3>
+      <p>Imagine que a história é como uma história em quadrinhos. Veja o que aconteceu em cada parte:</p>
+    </div>
+    <div style="padding-left:1rem;border-left:4px solid #ffd93d;margin:0.5rem 0 1rem;">
+      <div style="margin-bottom:1rem;animation:fadeInLeft .5s ease both;">
+        <strong style="color:#ff6eb4;font-family:'Fredoka One',sans-serif;">🏛️ Antigamente (Roma era gigante!)</strong><br>
+        <span style="font-family:'Nunito',sans-serif;font-size:0.95rem;">Roma era como a "superpotência" do mundo. Mas foi ficando fraca, cheia de problemas e invasões.</span>
+      </div>
+      <div style="margin-bottom:1rem;animation:fadeInLeft .5s .1s ease both;">
+        <strong style="color:#ffd93d;font-family:'Fredoka One',sans-serif;">💥 476 d.C. — Roma caiu! (DATA SUPER IMPORTANTE!)</strong><br>
+        <span style="font-family:'Nunito',sans-serif;font-size:0.95rem;">Povos chamados de "bárbaros" (que era o jeito dos romanos chamarem os estrangeiros) invadiram Roma. O último rei romano foi derrubado. Começou a Idade Média!</span>
+      </div>
+      <div style="margin-bottom:1rem;animation:fadeInLeft .5s .2s ease both;">
+        <strong style="color:#6bcb77;font-family:'Fredoka One',sans-serif;">⚔️ 732 d.C. — Grande batalha!</strong><br>
+        <span style="font-family:'Nunito',sans-serif;font-size:0.95rem;">Um guerreiro chamado Carlos Martel venceu uma batalha enorme e protegeu a Europa.</span>
+      </div>
+      <div style="margin-bottom:1rem;animation:fadeInLeft .5s .3s ease both;">
+        <strong style="color:#4d96ff;font-family:'Fredoka One',sans-serif;">👑 800 d.C. — O rei mais poderoso!</strong><br>
+        <span style="font-family:'Nunito',sans-serif;font-size:0.95rem;">Carlos Magno (o neto) foi coroado pelo Papa como o imperador mais importante. Ele mandava em quase toda a Europa!</span>
+      </div>
+      <div style="margin-bottom:1rem;animation:fadeInLeft .5s .4s ease both;">
+        <strong style="color:#c77dff;font-family:'Fredoka One',sans-serif;">✂️ 843 d.C. — O império foi dividido!</strong><br>
+        <span style="font-family:'Nunito',sans-serif;font-size:0.95rem;">Os netos de Carlos Magno brigaram e dividiram tudo em 3 partes. Cada senhor passou a mandar no seu pedacinho de terra. Isso é o começo do FEUDALISMO!</span>
+      </div>
+      <div style="animation:fadeInLeft .5s .5s ease both;">
+        <strong style="color:#ff6eb4;font-family:'Fredoka One',sans-serif;">🏰 1453 d.C. — Fim da Idade Média!</strong><br>
+        <span style="font-family:'Nunito',sans-serif;font-size:0.95rem;">A cidade de Constantinopla caiu. A Idade Média acabou e começou uma época nova.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 02 TRANSIÇÃO ══════════════════════ -->
+<section class="section reveal" id="transicao">
+  <p class="section-label">02 — Aula 06</p>
+  <h2>A <span>Transição</span> para a Idade Média</h2>
+
+  <div class="grid2 normal-only">
+    <div class="card gold">
+      <h3>🏛 Por que o Império Romano caiu?</h3>
+      <ul style="margin-left:1.1rem;font-size:0.9rem;line-height:1.85;">
+        <li>Crise profunda desde o Séc. III</li>
+        <li>Colapso do escravismo e da economia urbana</li>
+        <li>Invasões dos "bárbaros" germânicos</li>
+        <li>Aumento dos ataques no Séc. V</li>
+        <li>Em 395, Teodósio divide o império tentando salvá-lo</li>
+        <li>Fim: <strong>476 d.C.</strong> — queda do I.R.Ocidente</li>
+      </ul>
+    </div>
+    <div class="card blue">
+      <h3>🌾 Ruralização e Colonato</h3>
+      <p style="font-size:0.9rem;">Com as cidades famintas e invadidas, os <strong>plebeus romanos fugiram para o campo</strong>, abrigando-se nos latifúndios dos patrícios. Lá, estabeleceram o <strong>sistema de colonato</strong> — tornando-se "clientes" que trabalhavam em troca de proteção. Com o tempo, essa relação evoluiu para a <strong>servidão medieval</strong>.</p>
+    </div>
+    <div class="card green">
+      <h3>📜 Legados Romanos</h3>
+      <ul style="margin-left:1.1rem;font-size:0.9rem;line-height:1.85;">
+        <li><strong>Latim</strong> → origem do português, espanhol, francês</li>
+        <li><strong>Catolicismo</strong> → religião oficial desde 380 d.C.</li>
+        <li><strong>Direito Romano</strong> → leis escritas, temas jurídicos</li>
+        <li><strong>Militarismo das legiões</strong> → base da cavalaria medieval</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3>⚔ Características dos Germânicos</h3>
+      <ul style="margin-left:1.1rem;font-size:0.9rem;line-height:1.85;">
+        <li>Vida estritamente <strong>rural e agropecuária</strong></li>
+        <li><strong>Direito Consuetudinário</strong> — leis orais, baseadas em costumes</li>
+        <li><strong>Comitatus</strong> — juramento de lealdade militar</li>
+        <li>Poder descentralizado: líderes tribais</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card normal-only" style="margin-top:0.5rem;">
+    <h3>🌊 O Bloqueio do Mar Mediterrâneo</h3>
+    <p style="font-size:0.9rem;">Na Antiguidade, o Mediterrâneo era a grande rota comercial (Pax Romana). O golpe definitivo veio no Séc. VIII, quando os <strong>árabes dominaram grande parte do Mediterrâneo</strong>, isolando a Europa cristã e forçando a autossuficiência feudal.</p>
+  </div>
+
+  <!-- KIDS -->
+  <div class="kids-only">
+    <div class="kids-card kc-pink">
+      <span class="big-emoji">💥</span>
+      <h3>Por que Roma caiu? (versão fácil!)</h3>
+      <p>Roma era enorme como um castelo gigante. Mas imagine que esse castelo foi ficando com buracos: guerras, doenças, sem dinheiro e muita gente de fora atacando. No final, o castelo desmoronou! <strong style="color:#ffd93d">Em 476 d.C.</strong>, o último rei de Roma foi expulso.</p>
+    </div>
+    <div class="kids-card kc-green" style="margin-top:1rem;">
+      <span class="big-emoji">🌾</span>
+      <h3>As pessoas foram para o campo!</h3>
+      <p>Quando as cidades ficaram perigosas, as pessoas <strong style="color:#6bcb77">fugiram para as fazendas</strong>. Lá, trabalhavam para um senhor rico em troca de proteção. É como se fosse um "combinado": você trabalha pra mim, eu te protejo!</p>
+    </div>
+    <div class="kids-card kc-blue" style="margin-top:1rem;">
+      <span class="big-emoji">🤝</span>
+      <h3>Romanos e Germânicos se misturaram!</h3>
+      <p>Os "bárbaros" (povos que viviam fora de Roma, como os francos e os visigodos) vieram morar no mesmo lugar que os romanos. Eles eram diferentes, mas foram <strong style="color:#4d96ff">aprendendo uns com os outros</strong> e criando uma vida nova juntos. Isso virou a Idade Média!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 03 SÍNTESE ══════════════════════ -->
+<section class="section reveal" id="sintese">
+  <p class="section-label">03 — Conceito central</p>
+  <h2>A <span>Síntese</span> Cultural Romano-Germânica</h2>
+
+  <p class="normal-only" style="font-size:0.95rem;margin-bottom:1.2rem;color:var(--muted);">A Idade Média não foi uma ruptura total — foi uma <strong>fusão matemática</strong> das culturas romana e germânica.</p>
+
+  <div class="synth normal-only">
+    <h4>Romanos + Germânicos = Medievais</h4>
+    <div class="synth-row">
+      <span class="synth-tag">Êxodo urbano / Colonato romano</span>
+      <span class="synth-plus">+</span>
+      <span class="synth-tag">Vida rural germânica</span>
+      <span class="synth-eq">=</span>
+      <span class="synth-result">🌾 Ruralização Medieval</span>
+    </div>
+    <div class="synth-row">
+      <span class="synth-tag">Militarismo das Legiões</span>
+      <span class="synth-plus">+</span>
+      <span class="synth-tag">Comitatus germânico</span>
+      <span class="synth-eq">=</span>
+      <span class="synth-result">⚔ Cavalaria Medieval</span>
+    </div>
+    <div class="synth-row">
+      <span class="synth-tag">Conversão ao Catolicismo Romano</span>
+      <span class="synth-plus">+</span>
+      <span class="synth-tag">Conversão dos reis germânicos</span>
+      <span class="synth-eq">=</span>
+      <span class="synth-result">✝ Hegemonia Cristã</span>
+    </div>
+  </div>
+
+  <div class="table-wrap normal-only" style="margin-top:1.2rem;">
+    <table>
+      <thead>
+        <tr><th>Aspecto</th><th>🏛 Romanos</th><th>⚔ Germânicos</th><th>🏰 Medievais</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Direito</td><td>Romano — leis escritas</td><td>Consuetudinário — oral, costumes</td><td>Consuetudinário (herança germânica)</td></tr>
+        <tr><td>Economia</td><td>Agropecuária + Comércio</td><td>Agropecuária + pouco comércio</td><td>Fazendas autossuficientes</td></tr>
+        <tr><td>Trabalho</td><td>Escravidão (em crise no final)</td><td>Pouca escravidão</td><td>Predomínio da <strong>Servidão</strong></td></tr>
+        <tr><td>Poder</td><td>Centralizado: Imperador</td><td>Descentralizado: líderes tribais</td><td>Descentralizado: senhores feudais</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- KIDS -->
+  <div class="kids-only">
+    <div class="kids-card kc-purple">
+      <span class="big-emoji">🍫</span>
+      <h3>É como fazer uma receita!</h3>
+      <p>Imagina que você vai fazer um bolo novo. Você pega ingredientes de duas caixas diferentes e mistura. A Idade Média foi assim:</p>
+    </div>
+    <div style="display:grid;gap:0.8rem;margin-top:1rem;">
+      <div style="background:rgba(255,110,180,.12);border:2px solid rgba(255,110,180,.4);border-radius:16px;padding:1rem 1.2rem;font-family:'Nunito',sans-serif;animation:fadeInLeft .5s ease both;">
+        <strong style="color:#ff6eb4;font-size:1rem;">🏛️ Romano + 🏕️ Germânico = 🌾 Todos foram para o campo!</strong><br>
+        <span style="font-size:0.93rem;">Os romanos fugiam das cidades. Os germânicos já viviam no campo. Resultado: todo mundo foi morar e trabalhar na roça!</span>
+      </div>
+      <div style="background:rgba(77,150,255,.12);border:2px solid rgba(77,150,255,.4);border-radius:16px;padding:1rem 1.2rem;font-family:'Nunito',sans-serif;animation:fadeInLeft .5s .1s ease both;">
+        <strong style="color:#4d96ff;font-size:1rem;">⚔️ Soldados romanos + 🤝 Guerreiros germânicos = 🏇 Cavaleiros medievais!</strong><br>
+        <span style="font-size:0.93rem;">Os dois grupos gostavam de lutar. Quando se juntaram, criaram os famosos cavaleiros com armadura!</span>
+      </div>
+      <div style="background:rgba(107,203,119,.12);border:2px solid rgba(107,203,119,.4);border-radius:16px;padding:1rem 1.2rem;font-family:'Nunito',sans-serif;animation:fadeInLeft .5s .2s ease both;">
+        <strong style="color:#6bcb77;font-size:1rem;">✝️ Igreja romana + 👑 Reis germânicos = A Igreja mandava em tudo!</strong><br>
+        <span style="font-size:0.93rem;">Os reis germânicos viraram cristãos. Aí a Igreja ficou super poderosa, com padres e bispos controlando a educação e a política!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 04 OS FRANCOS ══════════════════════ -->
+<section class="section reveal" id="francos">
+  <p class="section-label">04 — Antecedentes do feudalismo</p>
+  <h2>Os <span>Francos</span> e o Império Carolíngio</h2>
+
+  <p class="normal-only" style="font-size:0.9rem;margin-bottom:1.2rem;color:var(--muted);">De todos os reinos germânicos, o dos Francos foi o mais bem-sucedido. Veja a sequência que cairá na prova:</p>
+
+  <div class="timeline normal-only">
+    <div class="t-item green">
+      <div class="t-date">Clóvis (r. 481–511) — Conversão ao Catolicismo</div>
+      <div class="t-text">Rei franco converte-se ao catolicismo → <strong>aliança imbatível com a Igreja Católica</strong>. Os Francos ganham prestígio e apoio ideológico; a Igreja ganha o exército mais poderoso da Europa.</div>
+    </div>
+    <div class="t-item red">
+      <div class="t-date">732 d.C. — Batalha de Poitiers ⭐</div>
+      <div class="t-text">Carlos Martel derrota os muçulmanos, <strong>barrando o avanço islâmico para além da Península Ibérica</strong>. Os francos consolidam-se como defensores da fé cristã.</div>
+    </div>
+    <div class="t-item">
+      <div class="t-date">800 d.C. — Carlos Magno ⭐</div>
+      <div class="t-text">Coroado pelo Papa como <strong>"Imperador dos Romanos"</strong> → Império Carolíngio. Distribuiu terras e poderes a nobres de confiança, <strong>fortalecendo o poder local</strong>.</div>
+    </div>
+    <div class="t-item red">
+      <div class="t-date">843 d.C. — Tratado de Verdun ⭐</div>
+      <div class="t-text">Seus netos dividem o império em 3 partes. O poder central se esfacela → <strong>início prático do Feudalismo</strong>.</div>
+    </div>
+  </div>
+
+  <!-- KIDS -->
+  <div class="kids-only">
+    <div class="kids-card kc-yellow">
+      <span class="big-emoji">👑</span>
+      <h3>A história de uma família de reis!</h3>
+      <p>Era uma vez um povo chamado Francos. Veja o que eles fizeram:</p>
+    </div>
+    <div style="margin-top:1rem;display:grid;gap:0.8rem;">
+      <div style="background:rgba(107,203,119,.12);border-left:5px solid #6bcb77;border-radius:12px;padding:1rem 1.2rem;font-family:'Nunito',sans-serif;">
+        <strong style="color:#6bcb77;">1️⃣ Clóvis virou cristão</strong><br>
+        <span>O rei dos Francos resolveu seguir a religião cristã. Isso fez a Igreja ficar do lado dele, o que era MUITO poderoso naquela época!</span>
+      </div>
+      <div style="background:rgba(255,110,180,.12);border-left:5px solid #ff6eb4;border-radius:12px;padding:1rem 1.2rem;font-family:'Nunito',sans-serif;">
+        <strong style="color:#ff6eb4;">2️⃣ Carlos Martel venceu uma batalha gigante (732 d.C.)</strong><br>
+        <span>Um grupo chamado muçulmanos tentou entrar na Europa. Carlos Martel os derrotou na Batalha de Poitiers. Ele virou um herói!</span>
+      </div>
+      <div style="background:rgba(77,150,255,.12);border-left:5px solid #4d96ff;border-radius:12px;padding:1rem 1.2rem;font-family:'Nunito',sans-serif;">
+        <strong style="color:#4d96ff;">3️⃣ Carlos Magno — o MAIOR rei (800 d.C.)</strong><br>
+        <span>O neto de Carlos Martel ficou tão poderoso que o próprio Papa o coroou como "Imperador". Ele mandava em quase toda a Europa!</span>
+      </div>
+      <div style="background:rgba(199,125,255,.12);border-left:5px solid #c77dff;border-radius:12px;padding:1rem 1.2rem;font-family:'Nunito',sans-serif;">
+        <strong style="color:#c77dff;">4️⃣ Tratado de Verdun — tudo partido em 3 (843 d.C.)</strong><br>
+        <span>Depois que Carlos Magno morreu, seus 3 netos brigaram pela herança e dividiram o império. Sem um rei forte, cada nobre passou a mandar no seu pedacinho de terra. Isso é o início do <strong>Feudalismo</strong>!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 05 FEUDALISMO ══════════════════════ -->
+<section class="section reveal" id="feudalismo">
+  <p class="section-label">05 — Aula 07</p>
+  <h2>O <span>Feudalismo</span></h2>
+
+  <p class="normal-only" style="font-size:0.9rem;margin-bottom:1.2rem;color:var(--muted);">Sistema <strong>político, econômico, social e cultural</strong> dominante na Europa Ocidental entre os séculos IX e XV.</p>
+
+  <div class="grid3 normal-only">
+    <div class="card gold"><h3>🌾 Ruralização</h3><p style="font-size:0.88rem;">Vida centrada em feudos. Êxodo urbano criou a base agrária da sociedade medieval.</p></div>
+    <div class="card red"><h3>⚖ Poder Descentralizado</h3><p style="font-size:0.88rem;">O rei reinava, mas quem mandava de verdade no feudo era o <strong>senhor feudal</strong> local.</p></div>
+    <div class="card green"><h3>🏰 Autossuficiência</h3><p style="font-size:0.88rem;">Sem comércio externo, cada feudo produzia sua comida, roupas e ferramentas.</p></div>
+    <div class="card blue"><h3>⚔ Alianças e Hierarquias</h3><p style="font-size:0.88rem;">Suserania e Vassalagem estruturavam o poder político entre os nobres.</p></div>
+    <div class="card purple"><h3>✝ Igreja Poderosa</h3><p style="font-size:0.88rem;">O Clero detinha enorme prestígio, autoridade espiritual, poder material e <strong>monopólio da cultura</strong>.</p></div>
+    <div class="card"><h3>🧑‍🌾 Servidão</h3><p style="font-size:0.88rem;">Maioria da população. Camponeses presos à terra, obrigados a trabalhar e pagar inúmeros tributos.</p></div>
+  </div>
+
+  <div style="margin-top:1.5rem;" class="normal-only">
+    <h3 style="font-family:'Cinzel',serif;font-size:1rem;color:var(--gold);margin-bottom:0.8rem;">🏰 Estrutura do Feudo — Os Três Mansos</h3>
+    <div class="feudo">
+      <div class="feudo-manso senhorial"><strong>Manso Senhorial</strong>Terras do castelo e do senhor — as mais férteis. Toda a produção pertence ao senhor. É onde se cumpre a Corveia.</div>
+      <div class="feudo-manso servil"><strong>Manso Servil</strong>Faixas de terra arrendadas aos camponeses para construir suas aldeias e tirar o próprio sustento.</div>
+      <div class="feudo-manso comunal"><strong>Manso Comunal</strong>Bosques e pastos de uso compartilhado. Usado para lenha e pastagem de animais.</div>
+    </div>
+  </div>
+
+  <!-- KIDS -->
+  <div class="kids-only">
+    <div class="kids-card kc-blue">
+      <span class="big-emoji">🏰</span>
+      <h3>O Feudalismo — do jeito fácil!</h3>
+      <p>Pensa assim: no Feudalismo, a Europa era como um monte de "países minúsculos" chamados feudos. Cada feudo tinha um senhor que mandava em tudo. Veja como funcionava:</p>
+    </div>
+    <div style="display:grid;gap:0.8rem;margin-top:1rem;">
+      <div style="background:rgba(255,217,61,.12);border:2px solid rgba(255,217,61,.4);border-radius:16px;padding:1rem 1.2rem;font-family:'Nunito',sans-serif;">
+        <strong style="color:#ffd93d;font-size:1.05rem;">🌾 Todo mundo foi para a roça!</strong><br>
+        <span>As cidades ficaram perigosas. Então as pessoas foram morar e trabalhar em fazendas grandes chamadas feudos.</span>
+      </div>
+      <div style="background:rgba(255,110,180,.12);border:2px solid rgba(255,110,180,.4);border-radius:16px;padding:1rem 1.2rem;font-family:'Nunito',sans-serif;">
+        <strong style="color:#ff6eb4;font-size:1.05rem;">👑 Cada senhor mandava no seu pedaço!</strong><br>
+        <span>Não tinha um rei que mandava em tudo. Cada senhor feudal era o "chefão" do seu feudo. Era como se você mandasse no seu quarteirão!</span>
+      </div>
+      <div style="background:rgba(107,203,119,.12);border:2px solid rgba(107,203,119,.4);border-radius:16px;padding:1rem 1.2rem;font-family:'Nunito',sans-serif;">
+        <strong style="color:#6bcb77;font-size:1.05rem;">🏠 Cada feudo produzia tudo sozinho!</strong><br>
+        <span>Sem mercados ou lojas! Cada feudo tinha sua própria comida, roupa e ferramentas. Era tudo feito ali mesmo.</span>
+      </div>
+      <div style="background:rgba(199,125,255,.12);border:2px solid rgba(199,125,255,.4);border-radius:16px;padding:1rem 1.2rem;font-family:'Nunito',sans-serif;">
+        <strong style="color:#c77dff;font-size:1.05rem;">✝️ A Igreja era o Google da Idade Média!</strong><br>
+        <span>Se você queria aprender a ler, precisava da Igreja. Se precisava de ajuda, a Igreja ajudava. Ela mandava em muita coisa!</span>
+      </div>
+    </div>
+    <div class="kids-card kc-green" style="margin-top:1rem;">
+      <span class="big-emoji">🗺️</span>
+      <h3>As 3 partes do feudo!</h3>
+      <p>Todo feudo tinha 3 pedaços de terra:</p>
+      <ul style="margin-top:0.5rem;padding-left:0;">
+        <li style="padding:0.4rem 0;border-bottom:1px solid rgba(107,203,119,.2);">🥇 <strong style="color:#ffd93d">Terra do senhor</strong> — a melhor parte! Os servos trabalhavam aqui de graça para o dono.</li>
+        <li style="padding:0.4rem 0;border-bottom:1px solid rgba(107,203,119,.2);">🏠 <strong style="color:#6bcb77">Terra dos servos</strong> — onde eles moravam e plantavam para comer.</li>
+        <li style="padding:0.4rem 0;">🌲 <strong style="color:#4d96ff">Terra de todos</strong> — floresta e pasto que todo mundo podia usar.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 06 SUSERANIA ══════════════════════ -->
+<section class="section reveal" id="suserania">
+  <p class="section-label">06 — Política feudal</p>
+  <h2>Suserania e <span>Vassalagem</span></h2>
+
+  <p class="normal-only" style="font-size:0.9rem;margin-bottom:1rem;color:var(--muted);">⚠ Ocorriam <strong>exclusivamente entre nobres</strong>. Camponeses nunca participavam.</p>
+
+  <div class="grid2 normal-only">
+    <div class="card gold">
+      <h3>👑 O Suserano — o que dá</h3>
+      <ul style="margin-left:1.1rem;font-size:0.9rem;line-height:1.85;">
+        <li>Concede o <strong>feudo</strong> (a terra)</li>
+        <li>Garante <strong>proteção física e jurídica</strong></li>
+        <li>Fornece segurança militar ao vassalo</li>
+      </ul>
+    </div>
+    <div class="card blue">
+      <h3>🛡 O Vassalo — o que recebe e deve</h3>
+      <ul style="margin-left:1.1rem;font-size:0.9rem;line-height:1.85;">
+        <li>Ajoelha-se e promete <strong>lealdade absoluta</strong></li>
+        <li>Oferece <strong>conselho político</strong></li>
+        <li>Presta <strong>auxílio militar ou monetário</strong> em guerras</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- KIDS -->
+  <div class="kids-only">
+    <div class="kids-card kc-yellow">
+      <span class="big-emoji">🤝</span>
+      <h3>Suserano e Vassalo — é como um jogo!</h3>
+      <p>Suserania e Vassalagem era uma <strong style="color:#ffd93d">promessa sagrada</strong> só entre nobres (pessoas ricas e poderosas). Pensa assim:</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem;">
+      <div style="background:rgba(255,217,61,.12);border:3px solid rgba(255,217,61,.5);border-radius:20px;padding:1.2rem;font-family:'Nunito',sans-serif;text-align:center;">
+        <div style="font-size:3rem;margin-bottom:0.5rem;animation:kids-float 3s ease-in-out infinite;">👑</div>
+        <strong style="color:#ffd93d;font-size:1.1rem;font-family:'Fredoka One',sans-serif;">SUSERANO</strong><br>
+        <em style="color:var(--muted);font-size:0.85rem;">(o mais poderoso)</em>
+        <p style="margin-top:0.5rem;font-size:0.9rem;">Dá uma terra (feudo) para o vassalo. Em troca, protege ele de inimigos.</p>
+        <div style="background:rgba(255,217,61,.2);border-radius:10px;padding:0.5rem;margin-top:0.5rem;font-size:0.85rem;">🎁 <strong>DÁ:</strong> Terra + Proteção</div>
+      </div>
+      <div style="background:rgba(77,150,255,.12);border:3px solid rgba(77,150,255,.5);border-radius:20px;padding:1.2rem;font-family:'Nunito',sans-serif;text-align:center;">
+        <div style="font-size:3rem;margin-bottom:0.5rem;animation:kids-float 3s .5s ease-in-out infinite;">🛡️</div>
+        <strong style="color:#4d96ff;font-size:1.1rem;font-family:'Fredoka One',sans-serif;">VASSALO</strong><br>
+        <em style="color:var(--muted);font-size:0.85rem;">(o subordinado)</em>
+        <p style="margin-top:0.5rem;font-size:0.9rem;">Recebe a terra e promete ser leal. Em troca, ajuda nas guerras e dá conselhos.</p>
+        <div style="background:rgba(77,150,255,.2);border-radius:10px;padding:0.5rem;margin-top:0.5rem;font-size:0.85rem;">⚔️ <strong>PROMETE:</strong> Lealdade + Ajuda</div>
+      </div>
+    </div>
+    <div class="kids-card kc-purple" style="margin-top:1rem;">
+      <span class="big-emoji">💡</span>
+      <h3>Dica importante!</h3>
+      <p>Isso era <strong style="color:#c77dff">só entre nobres!</strong> Os camponeses (servos) não participavam dessas promessas. Eles não tinham escolha — só trabalhavam!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 07 SOCIEDADE ══════════════════════ -->
+<section class="section reveal" id="sociedade">
+  <p class="section-label">07 — Estrutura social</p>
+  <h2>A Sociedade <span>Estamental</span></h2>
+
+  <p class="normal-only" style="font-size:0.9rem;margin-bottom:1.2rem;">Divisão <strong>justificada pela religião</strong>: acreditava-se que Deus havia desenhado o mundo dessa forma. Nascer num estamento significava, quase com 100% de certeza, morrer nele.</p>
+
+  <div class="grid3 normal-only">
+    <div class="card purple">
+      <h3>✝ Clero — "Os que Oram"</h3>
+      <ul style="margin-left:1rem;font-size:0.88rem;line-height:1.8;">
+        <li>Membros da Igreja Católica</li>
+        <li>Monopólio da cultura e do saber</li>
+        <li>Enorme prestígio social</li>
+        <li>Poder material e espiritual</li>
+      </ul>
+    </div>
+    <div class="card gold">
+      <h3>⚔ Nobreza — "Os que Guerreiam"</h3>
+      <ul style="margin-left:1rem;font-size:0.88rem;line-height:1.8;">
+        <li>Cavaleiros e senhores feudais</li>
+        <li>Proprietários das terras</li>
+        <li>Responsáveis pela defesa</li>
+        <li>Suseranos e vassalos</li>
+      </ul>
+    </div>
+    <div class="card green">
+      <h3>🌾 Camponeses — "Os que Trabalham"</h3>
+      <ul style="margin-left:1rem;font-size:0.88rem;line-height:1.8;">
+        <li>Base esmagadora da população</li>
+        <li>Servos presos à terra</li>
+        <li>Pagavam inúmeros tributos</li>
+        <li>Sem mobilidade social</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- KIDS -->
+  <div class="kids-only">
+    <div class="kids-card kc-pink">
+      <span class="big-emoji">🎭</span>
+      <h3>Os 3 grupos da Idade Média!</h3>
+      <p>Naquela época, as pessoas nasciam num grupo e ficavam lá para sempre. Era como nascer numa "equipe" que não podia mudar!</p>
+    </div>
+    <div style="display:grid;gap:1rem;margin-top:1rem;">
+      <div style="background:rgba(199,125,255,.15);border:2px solid rgba(199,125,255,.5);border-radius:20px;padding:1.2rem 1.4rem;font-family:'Nunito',sans-serif;display:flex;gap:1rem;align-items:center;">
+        <div style="font-size:3.5rem;flex-shrink:0;animation:wiggle 4s ease-in-out infinite;">🙏</div>
+        <div>
+          <strong style="color:#c77dff;font-size:1.1rem;font-family:'Fredoka One',sans-serif;">1º Clero — Os que rezam</strong><br>
+          <span style="font-size:0.93rem;">Padres, bispos e monges. Eles cuidavam da religião, ensinavam as pessoas e eram muito respeitados. Sabiam ler quando quase ninguém sabia!</span>
+        </div>
+      </div>
+      <div style="background:rgba(255,217,61,.12);border:2px solid rgba(255,217,61,.4);border-radius:20px;padding:1.2rem 1.4rem;font-family:'Nunito',sans-serif;display:flex;gap:1rem;align-items:center;">
+        <div style="font-size:3.5rem;flex-shrink:0;animation:wiggle 4s .5s ease-in-out infinite;">⚔️</div>
+        <div>
+          <strong style="color:#ffd93d;font-size:1.1rem;font-family:'Fredoka One',sans-serif;">2º Nobreza — Os que guerreiam</strong><br>
+          <span style="font-size:0.93rem;">Reis, cavaleiros e senhores feudais. Eles protegiam (ou atacavam!) as terras e mandavam nos servos. Tinham castelos e armas!</span>
+        </div>
+      </div>
+      <div style="background:rgba(107,203,119,.12);border:2px solid rgba(107,203,119,.4);border-radius:20px;padding:1.2rem 1.4rem;font-family:'Nunito',sans-serif;display:flex;gap:1rem;align-items:center;">
+        <div style="font-size:3.5rem;flex-shrink:0;animation:wiggle 4s 1s ease-in-out infinite;">🌾</div>
+        <div>
+          <strong style="color:#6bcb77;font-size:1.1rem;font-family:'Fredoka One',sans-serif;">3º Camponeses — Os que trabalham</strong><br>
+          <span style="font-size:0.93rem;">A maioria das pessoas! Eles plantavam, colhiam e pagavam impostos. Trabalhavam muito e ganhavam pouco. Eram chamados de servos.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 08 ESCRAVIDÃO VS SERVIDÃO ══════════════════════ -->
+<section class="section reveal" id="servidao">
+  <p class="section-label">08 — Conceito importante</p>
+  <h2>Escravidão <span>vs</span> Servidão</h2>
+
+  <p class="normal-only" style="font-size:0.9rem;margin-bottom:1rem;color:var(--muted);">⚠ Diferenciar os dois é quase certeza de cair na prova. <strong>Não são a mesma coisa!</strong></p>
+
+  <div class="compare normal-only">
+    <div class="compare-col old">
+      <div class="compare-title">⛓ ESCRAVIDÃO (Antiguidade)</div>
+      <div class="compare-item">Escravo = <strong>mercadoria</strong> / ferramenta viva</div>
+      <div class="compare-item">Pode ser <strong>vendido, leiloado, emprestado</strong></div>
+      <div class="compare-item">Sem relação com racismo (prisioneiros de guerra / endividados)</div>
+      <div class="compare-item">Predominante na Grécia, Roma e Brasil colonial</div>
+    </div>
+    <div class="compare-col med">
+      <div class="compare-title">🌾 SERVIDÃO (Idade Média)</div>
+      <div class="compare-item">Servo = <strong>não é mercadoria</strong></div>
+      <div class="compare-item"><strong>Pertence à terra</strong>, não ao senhor</div>
+      <div class="compare-item">Se a terra muda de dono, o servo <strong>continua preso nela</strong></div>
+      <div class="compare-item">Paga impostos a quem dominar o feudo</div>
+    </div>
+  </div>
+
+  <!-- KIDS -->
+  <div class="kids-only">
+    <div class="kids-card kc-pink">
+      <span class="big-emoji">❗</span>
+      <h3>Essa diferença CAI NA PROVA!</h3>
+      <p>Escravidão e servidão parecem a mesma coisa, mas são diferentes! Veja a comparação:</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem;">
+      <div style="background:rgba(224,82,82,.12);border:3px solid rgba(224,82,82,.4);border-radius:20px;padding:1.2rem;font-family:'Nunito',sans-serif;">
+        <div style="text-align:center;font-size:2.5rem;margin-bottom:0.5rem;">⛓️</div>
+        <strong style="color:#e05252;font-size:1.05rem;font-family:'Fredoka One',sans-serif;">ESCRAVO</strong>
+        <p style="margin-top:0.5rem;font-size:0.92rem;">Era tratado como um <strong style="color:#e05252">objeto</strong>. Podia ser vendido, trocado, emprestado. Era como um carro — o dono vendia se quisesse.</p>
+        <div style="background:rgba(224,82,82,.15);border-radius:10px;padding:0.5rem;margin-top:0.6rem;font-size:0.85rem;text-align:center;">
+          😢 <strong>Podia ser vendido separado da terra</strong>
+        </div>
+      </div>
+      <div style="background:rgba(63,182,139,.12);border:3px solid rgba(63,182,139,.4);border-radius:20px;padding:1.2rem;font-family:'Nunito',sans-serif;">
+        <div style="text-align:center;font-size:2.5rem;margin-bottom:0.5rem;">🌾</div>
+        <strong style="color:#3fb68b;font-size:1.05rem;font-family:'Fredoka One',sans-serif;">SERVO</strong>
+        <p style="margin-top:0.5rem;font-size:0.92rem;">Não era objeto, mas também não era livre. Era como se ele fosse parte da terra — se a terra mudasse de dono, o servo ficava na terra.</p>
+        <div style="background:rgba(63,182,139,.15);border-radius:10px;padding:0.5rem;margin-top:0.6rem;font-size:0.85rem;text-align:center;">
+          🏡 <strong>Pertencia à terra, não ao senhor</strong>
+        </div>
+      </div>
+    </div>
+    <div class="macete kids-only" style="margin-top:1rem;">
+      <div class="macete-title">💡 Como lembrar fácil!</div>
+      <div class="macete-body" style="font-family:'Nunito',sans-serif;font-size:0.95rem;">
+        Escravo = pode ser <strong style="color:#ff6eb4">vendido separado</strong> da terra (como um produto numa loja)<br>
+        Servo = <strong style="color:#6bcb77">fica preso na terra</strong> (como uma árvore que não sai do chão)
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 09 IMPOSTOS ══════════════════════ -->
+<section class="section reveal" id="impostos">
+  <p class="section-label">09 — Obrigações dos servos</p>
+  <h2>Os 6 <span>Impostos</span> Medievais</h2>
+
+  <p class="normal-only" style="font-size:0.9rem;margin-bottom:1rem;color:var(--muted);">Macete: <strong>C – T – B – C – M – T</strong>&nbsp;&nbsp;(Corveia · Talha · Banalidade · Capitação · Mão-morta · Tostão de Pedro)</p>
+
+  <div class="card normal-only" style="padding:0.6rem 1.2rem;">
+    <div class="tax-item"><div class="tax-tag">Corveia</div><div class="tax-desc"><strong>Trabalho braçal gratuito e obrigatório</strong> nas terras do Manso Senhorial, por alguns dias da semana.</div></div>
+    <div class="tax-item"><div class="tax-tag">Talha</div><div class="tax-desc"><strong>Grande fatia da produção</strong> do Manso Servil entregue ao senhor como renda.</div></div>
+    <div class="tax-item"><div class="tax-tag">Banalidades</div><div class="tax-desc"><strong>Taxa pelo uso da infraestrutura</strong> do feudo — forno de pão, moinho de grãos.</div></div>
+    <div class="tax-item"><div class="tax-tag">Capitação</div><div class="tax-desc"><strong>Imposto por cabeça</strong> — cobrado por cada membro da família do servo.</div></div>
+    <div class="tax-item"><div class="tax-tag">Mão-morta</div><div class="tax-desc"><strong>Taxa cobrada na morte do patriarca</strong> da família, para garantir que os herdeiros não fossem expulsos.</div></div>
+    <div class="tax-item"><div class="tax-tag">Tostão de Pedro</div><div class="tax-desc"><strong>Dízimo de 10% da produção</strong> pago para o sustento da Igreja Católica.</div></div>
+  </div>
+
+  <!-- KIDS -->
+  <div class="kids-only">
+    <div class="kids-card kc-yellow">
+      <span class="big-emoji">💸</span>
+      <h3>Os 6 impostos que os servos pagavam!</h3>
+      <p>Imagina pagar 6 tipos de imposto ao mesmo tempo! Era super difícil ser servo. Cada um tinha um nome esquisito, mas deixa eu explicar fácil:</p>
+    </div>
+    <div style="display:grid;gap:0.7rem;margin-top:1rem;">
+      <div style="background:rgba(255,110,180,.1);border:2px solid rgba(255,110,180,.3);border-radius:14px;padding:0.9rem 1rem;font-family:'Nunito',sans-serif;display:flex;gap:0.8rem;align-items:flex-start;">
+        <div style="background:rgba(255,110,180,.25);border-radius:10px;padding:0.3rem 0.6rem;font-family:'Fredoka One',sans-serif;color:#ff6eb4;font-size:0.85rem;min-width:110px;text-align:center;flex-shrink:0;">1. Corveia</div>
+        <span style="font-size:0.9rem;">Trabalhar <strong>de graça</strong> na terra do senhor alguns dias por semana. Como uma tarefa de casa que você não pode recusar!</span>
+      </div>
+      <div style="background:rgba(255,217,61,.1);border:2px solid rgba(255,217,61,.3);border-radius:14px;padding:0.9rem 1rem;font-family:'Nunito',sans-serif;display:flex;gap:0.8rem;align-items:flex-start;">
+        <div style="background:rgba(255,217,61,.25);border-radius:10px;padding:0.3rem 0.6rem;font-family:'Fredoka One',sans-serif;color:#ffd93d;font-size:0.85rem;min-width:110px;text-align:center;flex-shrink:0;">2. Talha</div>
+        <span style="font-size:0.9rem;">Entregar uma <strong>parte da colheita</strong> para o senhor. Você plantou, mas o chefe leva metade!</span>
+      </div>
+      <div style="background:rgba(77,150,255,.1);border:2px solid rgba(77,150,255,.3);border-radius:14px;padding:0.9rem 1rem;font-family:'Nunito',sans-serif;display:flex;gap:0.8rem;align-items:flex-start;">
+        <div style="background:rgba(77,150,255,.25);border-radius:10px;padding:0.3rem 0.6rem;font-family:'Fredoka One',sans-serif;color:#4d96ff;font-size:0.85rem;min-width:110px;text-align:center;flex-shrink:0;">3. Banalidades</div>
+        <span style="font-size:0.9rem;">Pagar para usar o <strong>forno e o moinho</strong> do senhor. Como pagar para usar o micro-ondas do seu vizinho!</span>
+      </div>
+      <div style="background:rgba(107,203,119,.1);border:2px solid rgba(107,203,119,.3);border-radius:14px;padding:0.9rem 1rem;font-family:'Nunito',sans-serif;display:flex;gap:0.8rem;align-items:flex-start;">
+        <div style="background:rgba(107,203,119,.25);border-radius:10px;padding:0.3rem 0.6rem;font-family:'Fredoka One',sans-serif;color:#6bcb77;font-size:0.85rem;min-width:110px;text-align:center;flex-shrink:0;">4. Capitação</div>
+        <span style="font-size:0.9rem;">Pagar um imposto por <strong>cada pessoa da família</strong>. Quanto mais irmãos você tiver, mais imposto pagava!</span>
+      </div>
+      <div style="background:rgba(199,125,255,.1);border:2px solid rgba(199,125,255,.3);border-radius:14px;padding:0.9rem 1rem;font-family:'Nunito',sans-serif;display:flex;gap:0.8rem;align-items:flex-start;">
+        <div style="background:rgba(199,125,255,.25);border-radius:10px;padding:0.3rem 0.6rem;font-family:'Fredoka One',sans-serif;color:#c77dff;font-size:0.85rem;min-width:110px;text-align:center;flex-shrink:0;">5. Mão-morta</div>
+        <span style="font-size:0.9rem;">Quando o pai da família morria, os filhos tinham que pagar para <strong>não ser expulsos da terra</strong>. Super injusto!</span>
+      </div>
+      <div style="background:rgba(255,155,61,.1);border:2px solid rgba(255,155,61,.3);border-radius:14px;padding:0.9rem 1rem;font-family:'Nunito',sans-serif;display:flex;gap:0.8rem;align-items:flex-start;">
+        <div style="background:rgba(255,155,61,.25);border-radius:10px;padding:0.3rem 0.6rem;font-family:'Fredoka One',sans-serif;color:#ff9b3d;font-size:0.85rem;min-width:110px;text-align:center;flex-shrink:0;">6. Tostão de Pedro</div>
+        <span style="font-size:0.9rem;">Dar <strong>10% de tudo</strong> para a Igreja. Era obrigatório, como uma mensalidade para Deus!</span>
+      </div>
+    </div>
+    <div class="macete kids-only" style="margin-top:1rem;">
+      <div class="macete-title">🧠 Macete para lembrar os 6!</div>
+      <div class="macete-body" style="font-family:'Nunito',sans-serif;font-size:0.95rem;">
+        <strong style="color:#ff6eb4;">C</strong>orveia &nbsp;·&nbsp;
+        <strong style="color:#ffd93d;">T</strong>alha &nbsp;·&nbsp;
+        <strong style="color:#4d96ff;">B</strong>analidade &nbsp;·&nbsp;
+        <strong style="color:#6bcb77;">C</strong>apitação &nbsp;·&nbsp;
+        <strong style="color:#c77dff;">M</strong>ão-morta &nbsp;·&nbsp;
+        <strong style="color:#ff9b3d;">T</strong>ostão de Pedro
+        <p style="margin-top:0.6rem;font-size:0.88rem;color:var(--muted);">
+          Frase fácil: <em>"<strong style="color:#ff6eb4">C</strong>ada <strong style="color:#ffd93d">T</strong>rabalhador <strong style="color:#4d96ff">B</strong>raçal <strong style="color:#6bcb77">C</strong>arrega <strong style="color:#c77dff">M</strong>uita <strong style="color:#ff9b3d">T</strong>erra"</em>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 10 MACETES ══════════════════════ -->
+<section class="section reveal" id="macetes">
+  <p class="section-label">10 — Para memorizar</p>
+  <h2><span>Macetes</span> de Prova</h2>
+
+  <div class="macete reveal">
+    <div class="macete-title">🧠 Os 6 Impostos — C·T·B·C·M·T</div>
+    <div class="macete-body">
+      <span class="big-letter">C</span>orveia &nbsp;·&nbsp;
+      <span class="big-letter">T</span>alha &nbsp;·&nbsp;
+      <span class="big-letter">B</span>analidade &nbsp;·&nbsp;
+      <span class="big-letter">C</span>apitação &nbsp;·&nbsp;
+      <span class="big-letter">M</span>ão-morta &nbsp;·&nbsp;
+      <span class="big-letter">T</span>ostão de Pedro
+      <p style="margin-top:0.6rem;font-size:0.84rem;color:var(--muted);font-family:'Inter',sans-serif;">
+        Frase: <em>"Cada Trabalhador Braçal Carrega Muita Terra"</em>
+      </p>
+    </div>
+  </div>
+
+  <div class="macete reveal">
+    <div class="macete-title">🏰 Sequência dos Francos (ordem cronológica)</div>
+    <div class="macete-body" style="font-size:0.91rem;line-height:1.8;">
+      <strong style="color:var(--purple);">1.</strong> <strong>Clóvis</strong> converte → aliança com a Igreja &nbsp;→&nbsp;
+      <strong style="color:var(--purple);">2.</strong> <strong>Carlos Martel</strong> vence Poitiers (732) &nbsp;→&nbsp;
+      <strong style="color:var(--purple);">3.</strong> <strong>Carlos Magno</strong> coroado (800) → Imp. Carolíngio &nbsp;→&nbsp;
+      <strong style="color:var(--purple);">4.</strong> <strong>Tratado de Verdun</strong> (843) → divide em 3 &nbsp;→&nbsp;
+      <strong style="color:var(--purple);">5.</strong> <strong>Feudalismo</strong> começa
+    </div>
+  </div>
+
+  <div class="macete reveal">
+    <div class="macete-title">👥 Os 3 Estamentos</div>
+    <div class="macete-body" style="font-size:0.91rem;">
+      <strong style="color:var(--purple);">Clero</strong> = Ora &nbsp;|&nbsp;
+      <strong style="color:var(--purple);">Nobreza</strong> = Guerreia &nbsp;|&nbsp;
+      <strong style="color:var(--purple);">Campesinato</strong> = Trabalha
+    </div>
+  </div>
+
+  <div class="macete reveal">
+    <div class="macete-title">📅 As 3 Datas Mais Importantes</div>
+    <div class="macete-body" style="font-size:0.91rem;line-height:1.8;">
+      <strong style="color:var(--red);">476 d.C.</strong> → Início da I.M. &nbsp;|&nbsp;
+      <strong style="color:var(--red);">843 d.C.</strong> → Tratado de Verdun = início do Feudalismo &nbsp;|&nbsp;
+      <strong style="color:var(--red);">1453 d.C.</strong> → Fim da I.M.
+    </div>
+  </div>
+
+  <div class="macete reveal">
+    <div class="macete-title">🆚 Escravidão vs Servidão</div>
+    <div class="macete-body" style="font-size:0.91rem;">
+      Escravo = <strong style="color:var(--red);">mercadoria</strong> (pode ser vendido separadamente) &nbsp;|&nbsp;
+      Servo = <strong style="color:var(--green);">preso à terra</strong> (não é mercadoria, mas também não é livre)
+    </div>
+  </div>
+
+  <div class="macete reveal">
+    <div class="macete-title">🤝 Suserano vs Vassalo</div>
+    <div class="macete-body" style="font-size:0.91rem;">
+      <strong style="color:var(--purple);">Suserano</strong> = o que tem mais poder → <em>dá</em> terra e proteção &nbsp;|&nbsp;
+      <strong style="color:var(--purple);">Vassalo</strong> = o subordinado → <em>dá</em> lealdade e auxílio militar
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 11 PERGUNTAS DE PROVA ══════════════════════ -->
+<section class="section reveal" id="prova">
+  <p class="section-label">11 — Simulado</p>
+  <h2>Perguntas <span>Prováveis</span> de Prova</h2>
+  <p style="font-size:0.9rem;margin-bottom:1rem;color:var(--muted);">Clique em cada pergunta para ver a resposta completa.</p>
+
+  <div class="qa-item reveal">
+    <div class="qa-q" onclick="toggle(this)">Como ocorreu a transição da Antiguidade para a Idade Média?</div>
+    <div class="qa-a">A transição foi marcada pela <strong>queda do Império Romano do Ocidente em 476 d.C.</strong>, precedida pela divisão do Império em 395 e pelo Édito de Tessalônica (380). O colapso do escravismo gerou a ruralização e o colonato. As invasões germânicas fragmentaram o poder central. A fusão das tradições romana e germânica — a síntese cultural — deu origem ao mundo medieval.</div>
+  </div>
+
+  <div class="qa-item reveal">
+    <div class="qa-q" onclick="toggle(this)">O que é a Síntese Cultural Romano-Germânica?</div>
+    <div class="qa-a">É a fusão das tradições romanas e germânicas que originou a civilização medieval. Resultou em três elementos centrais: (1) <strong>Ruralização</strong> = êxodo urbano romano + vida rural germânica; (2) <strong>Cavalaria medieval</strong> = legiões romanas + comitatus germânico; (3) <strong>Hegemonia Cristã</strong> = catolicismo romano + conversão dos reis germânicos.</div>
+  </div>
+
+  <div class="qa-item reveal">
+    <div class="qa-q" onclick="toggle(this)">Quais são as características do Feudalismo?</div>
+    <div class="qa-a">O feudalismo (sécs. IX–XV) caracteriza-se por: <strong>ruralização</strong> (base na terra); <strong>poder descentralizado</strong> (senhores feudais controlam seus feudos); <strong>autossuficiência econômica</strong> (sem comércio externo); <strong>suserania e vassalagem</strong> (hierarquia entre nobres); <strong>hegemonia da Igreja Católica</strong>; e <strong>servidão</strong> (camponeses presos à terra).</div>
+  </div>
+
+  <div class="qa-item reveal">
+    <div class="qa-q" onclick="toggle(this)">Por que a Batalha de Poitiers (732) foi importante?</div>
+    <div class="qa-a">Carlos Martel e os francos derrotaram os muçulmanos, <strong>impedindo o avanço islâmico pela Península Ibérica para o interior da Europa Ocidental</strong>. Consolidou os Francos como defensores da fé cristã, fortaleceu o reino franco e abriu caminho para a formação do Império Carolíngio sob Carlos Magno.</div>
+  </div>
+
+  <div class="qa-item reveal">
+    <div class="qa-q" onclick="toggle(this)">Qual foi o papel de Carlos Magno e do Tratado de Verdun para o Feudalismo?</div>
+    <div class="qa-a">Carlos Magno, coroado em 800 pelo Papa, criou o Império Carolíngio e distribuiu grandes poderes a nobres locais — fortalecendo o poder descentralizado. Após sua morte, seus netos assinaram o <strong>Tratado de Verdun (843)</strong>, dividindo o império em 3. O poder central se esfacelou → <strong>início prático do Feudalismo</strong>.</div>
+  </div>
+
+  <div class="qa-item reveal">
+    <div class="qa-q" onclick="toggle(this)">Explique as obrigações dos servos medievais.</div>
+    <div class="qa-a">Os servos pagavam 6 tipos de impostos: <strong>Corveia</strong> (trabalho gratuito no Manso Senhorial); <strong>Talha</strong> (parte da colheita ao senhor); <strong>Banalidades</strong> (uso do forno e moinho); <strong>Capitação</strong> (por cada membro da família); <strong>Mão-morta</strong> (taxa na morte do patriarca); <strong>Tostão de Pedro</strong> (dízimo de 10% para a Igreja). Macete: C-T-B-C-M-T.</div>
+  </div>
+
+  <div class="qa-item reveal">
+    <div class="qa-q" onclick="toggle(this)">Qual a diferença entre escravidão e servidão?</div>
+    <div class="qa-a">Na <strong>escravidão</strong> o trabalhador é tratado como mercadoria: pode ser vendido ou alugado. Na <strong>servidão</strong> o trabalhador não é mercadoria, mas pertence à terra — se a terra muda de dono, o servo fica. Ambos implicam trabalho compulsório, mas o servo não pode ser vendido separadamente da terra.</div>
+  </div>
+
+  <div class="qa-item reveal">
+    <div class="qa-q" onclick="toggle(this)">O que é o comitatus e qual sua importância para a Idade Média?</div>
+    <div class="qa-a">O <strong>comitatus</strong> era um juramento sagrado de lealdade e aliança militar entre guerreiros germânicos e seus líderes tribais. Essa relação de fidelidade absoluta formou a <strong>base psicológica e hierárquica da suserania e vassalagem</strong> medieval — o esqueleto político do feudalismo.</div>
+  </div>
+</section>
+
+<!-- ══════════════════════ RESUMÃO ══════════════════════ -->
+<div class="resumao reveal" id="resumao">
+  <h3>📋 Resumão — Tudo que você precisa saber</h3>
+  <ul>
+    <li><strong>476 d.C.</strong> = Queda do I.R.Ocidente = início da Idade Média &nbsp;|&nbsp; <strong>1453 d.C.</strong> = fim da Idade Média</li>
+    <li>A I.M. não nasceu do nada — foi uma <strong>Síntese Romano-Germânica</strong></li>
+    <li>Romanos contribuíram: êxodo urbano/colonato, militarismo, catolicismo, latim, Direito Romano</li>
+    <li>Germânicos contribuíram: vida rural, Direito Consuetudinário, comitatus</li>
+    <li>Síntese = <strong>Ruralização</strong> + <strong>Cavalaria Medieval</strong> + <strong>Hegemonia Cristã</strong></li>
+    <li>Bloqueio do Mediterrâneo pelos árabes (séc. VIII) → isolamento → autossuficiência feudal</li>
+    <li>Sequência: <strong>Clóvis</strong> → <strong>Batalha de Poitiers</strong> (732) → <strong>Carlos Magno</strong> (800) → <strong>Tratado de Verdun</strong> (843) → Feudalismo</li>
+    <li>Feudalismo (IX–XV): ruralização, descentralização, autossuficiência, suserania/vassalagem, Igreja, servidão</li>
+    <li>3 Estamentos: <strong>Clero</strong> (ora) · <strong>Nobreza</strong> (guerreia) · <strong>Campesinato</strong> (trabalha)</li>
+    <li>Escravo = <strong>mercadoria</strong> (pode ser vendido) &nbsp;|&nbsp; Servo = <strong>preso à terra</strong>, não é mercadoria</li>
+    <li>6 impostos: <strong>C</strong>orveia · <strong>T</strong>alha · <strong>B</strong>analidade · <strong>C</strong>apitação · <strong>M</strong>ão-morta · <strong>T</strong>ostão de Pedro</li>
+    <li>3 Mansos: <strong>Senhorial</strong> (senhor) · <strong>Servil</strong> (servos) · <strong>Comunal</strong> (coletivo)</li>
+  </ul>
+</div>
+
+</main>
+
+<a href="#" id="back-top" title="Voltar ao topo">↑</a>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>✍ Elaborado por</h4>
+        <p class="author-name">Marco Polo</p>
+        <a class="insta" href="https://www.instagram.com/marco_polo_ofc" target="_blank" rel="noopener">@marco_polo_ofc</a>
+        <p style="margin-top:0.6rem;">Produzido de forma independente para fins educacionais.</p>
+      </div>
+      <div class="footer-col">
+        <h4>📚 Materiais fornecidos por</h4>
+        <p style="font-size:0.95rem;font-weight:600;color:var(--text);">Prof. Guido Guimarães Santos</p>
+        <p>Cadernos de aula (Aulas 06 e 07) utilizados como base.</p>
+      </div>
+      <div class="footer-col">
+        <h4>🤖 Fontes adicionais</h4>
+        <p>Resumo gerado pelo <strong>Google Gemini</strong></p>
+        <p>Coletânea pelo <strong>ChatGPT (OpenAI)</strong></p>
+        <p>Compilação final pelo <strong>Claude (Anthropic)</strong></p>
+      </div>
+      <div class="footer-col">
+        <h4>📖 Conteúdo</h4>
+        <p>Transição da Antiguidade para a Idade Média</p>
+        <p>Síntese Cultural Romano-Germânica</p>
+        <p>O Feudalismo Europeu (Sécs. IX–XV)</p>
+        <p>História Geral · Ensino Médio</p>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <p class="footer-disclaimer">
+      <strong>Aviso educacional:</strong> Este site foi criado por <strong>Marco Polo</strong> de forma autônoma, utilizando cadernos e materiais fornecidos pelo <strong>Prof. Guido Guimarães Santos</strong>, complementados por resumos de IAs. &copy; 2026 Marco Polo.
+    </p>
+  </div>
+</footer>
+
+<script>
+// ── Q&A Toggle ──
+function toggle(el) {
+  el.classList.toggle('open');
+  el.nextElementSibling.classList.toggle('show');
+}
+
+// ── Tema claro/escuro ──
+const html = document.documentElement;
+const themeBtn = document.getElementById('theme-toggle');
+const DARK = 'dark', LIGHT = 'light';
+let savedTheme = localStorage.getItem('theme') || DARK;
+html.setAttribute('data-theme', savedTheme);
+themeBtn.textContent = savedTheme === DARK ? '☀️' : '🌙';
+
+themeBtn.addEventListener('click', () => {
+  const cur  = html.getAttribute('data-theme');
+  const next = cur === DARK ? LIGHT : DARK;
+  html.setAttribute('data-theme', next);
+  themeBtn.textContent = next === DARK ? '☀️' : '🌙';
+  localStorage.setItem('theme', next);
+});
+
+// ── Modo crianças ──
+const modeBtn = document.getElementById('mode-toggle');
+let isKids = localStorage.getItem('mode') === 'kids';
+function applyMode() {
+  html.setAttribute('data-mode', isKids ? 'kids' : 'normal');
+  modeBtn.innerHTML = isKids ? '📚 Modo Normal' : '🧒 Modo Criança';
+}
+applyMode();
+
+modeBtn.addEventListener('click', () => {
+  isKids = !isKids;
+  localStorage.setItem('mode', isKids ? 'kids' : 'normal');
+  applyMode();
+  // bounce animation
+  modeBtn.style.transform = 'scale(0.9)';
+  setTimeout(() => { modeBtn.style.transform = ''; }, 200);
+});
+
+// ── Barra de progresso ──
+const bar = document.getElementById('progress-bar');
+function updateProgress() {
+  const scrolled = window.scrollY;
+  const total    = document.body.scrollHeight - window.innerHeight;
+  bar.style.width = total > 0 ? (scrolled / total * 100) + '%' : '0%';
+}
+
+// ── Botão voltar ao topo ──
+const topBtn = document.getElementById('back-top');
+function updateBackTop() {
+  topBtn.classList.toggle('visible', window.scrollY > 400);
+}
+topBtn.addEventListener('click', e => {
+  e.preventDefault();
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+
+// ── Nav ativo por seção ──
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+function updateNav() {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 90) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+
+// ── Reveal on scroll ──
+const revealEls = document.querySelectorAll('.reveal');
+function checkReveal() {
+  const windowH = window.innerHeight;
+  revealEls.forEach((el, i) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < windowH - 60) {
+      // staggered delay
+      setTimeout(() => el.classList.add('visible'), (i % 5) * 60);
+    }
+  });
+}
+checkReveal();
+
+// ── Scroll handler ──
+window.addEventListener('scroll', () => {
+  updateProgress();
+  updateBackTop();
+  updateNav();
+  checkReveal();
+}, { passive:true });
+
+// ── Timeline dot stagger ──
+document.querySelectorAll('.t-item').forEach((item, i) => {
+  item.style.animationDelay = (i * 0.08) + 's';
+});
+
+// ── Card entrance stagger ──
+document.querySelectorAll('.card, .kids-card, .macete, .qa-item').forEach((el, i) => {
+  el.style.animationDelay = (i * 0.05) + 's';
+});
+</script>
+</body>
+</html>
